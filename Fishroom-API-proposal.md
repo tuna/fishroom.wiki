@@ -57,7 +57,7 @@ Strict-Transport-Security: max-age=31536000
 ## 发送消息
 
 ```
-POST https://fishroom.tuna.moe/api/messages/<roomid>
+POST https://fishroom.tuna.moe/api/messages/<roomid>/
 ```
 ### URL 参数
 
@@ -75,3 +75,21 @@ POST https://fishroom.tuna.moe/api/messages/<roomid>
 }
 ```
 
+### 测试
+
+```
+http --json POST https://fishroom.tuna.moe/api/messages/tuna-random/ \
+    id==<token_id> key==<token_key> sender=<sender> content=<content>
+```
+
+```http
+HTTP/1.1 200 OK
+Connection: keep-alive
+Content-Length: 2
+Content-Type: application/json
+Date: Tue, 14 Jun 2016 06:26:44 GMT
+Server: nginx/1.9.10
+Strict-Transport-Security: max-age=31536000
+
+OK
+```
