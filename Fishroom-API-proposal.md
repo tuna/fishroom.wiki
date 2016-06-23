@@ -1,6 +1,16 @@
 # Changelog
 
+- 2016.06.23 加入 `X-TOKEN-ID`, `X-TOKEN-KEY` header，发消息返回json
 - 2016.06.14 首次更新
+
+
+# 认证
+每个请求中都应该带有 `X-TOKEN-ID` 和 `X-TOKEN-KEY` 两个 header
+
+| Header | 说明 |
+| -------| --- |
+| X-TOKEN-ID | API token id |
+| X-TOKEN-KEY | API token key |
 
 # API list
 
@@ -12,8 +22,6 @@ GET https://fishroom.tuna.moe/api/messages
 
 | 参数 | 说明 |
 | ---- | --- |
-| id | API token id |
-| key | API token key |
 | room | 可选，监听的聊天室id |
 
 ### 测试
@@ -59,12 +67,6 @@ Strict-Transport-Security: max-age=31536000
 ```
 POST https://fishroom.tuna.moe/api/messages/<roomid>/
 ```
-### URL 参数
-
-| 参数 | 说明 |
-| ---- | --- |
-| id | API token id |
-| key | API token key |
 
 ### POST JSON
 
@@ -91,5 +93,5 @@ Date: Tue, 14 Jun 2016 06:26:44 GMT
 Server: nginx/1.9.10
 Strict-Transport-Security: max-age=31536000
 
-OK
+{"message": "OK"}
 ```
